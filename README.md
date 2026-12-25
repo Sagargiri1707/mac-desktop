@@ -8,7 +8,17 @@ When an app crosses your memory threshold, its icon fills like a glass of water.
 
 ## Install with Homebrew
 
-This custom tap builds Tide from source on Apple silicon with macOS 26 or later and Xcode 26 or later.
+Install the precompiled app on Apple silicon running macOS 26 or later. No Xcode required.
+
+```sh
+brew install --cask sagargiri1707/tide/tide
+```
+
+Open **Tide** from Applications. This preview is ad hoc signed and has not been notarized by Apple. macOS may block first launch. Keep Apple’s Dock enabled while testing because forced-quit recovery still needs verification. Quit Tide before upgrading or removing it with `brew uninstall --cask sagargiri1707/tide/tide`.
+
+### Build from source with Homebrew
+
+If you prefer a local build, install Xcode 26 or later and use the source formula instead.
 
 ```sh
 brew tap sagargiri1707/tide https://github.com/Sagargiri1707/mac-desktop.git
