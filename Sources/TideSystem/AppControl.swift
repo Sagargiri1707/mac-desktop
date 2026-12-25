@@ -20,13 +20,18 @@ public enum AppControl {
     public static func restart(
         _ app: some QuittableApp, patience: Duration = .seconds(60), reopen: () -> Void
     ) async -> Bool {
-        guard app.terminate() else { return false }
+        guard !Task.isCancelled, app.terminate() else { return false }
         let clock = ContinuousClock()
         let deadline = clock.now + patience
         while !app.isTerminated {
             guard clock.now < deadline else { return false }
-            try? await Task.sleep(for: .milliseconds(100))
+            do {
+                try await Task.sleep(for: .milliseconds(100))
+            } catch {
+                return false
+            }
         }
+        guard !Task.isCancelled else { return false }
         reopen()
         return true
     }

@@ -36,7 +36,10 @@ public struct AppleDockSettings: Sendable {
     public func hide(owner: Int32) throws {
         // An existing snapshot holds the true originals; the current values are already ours.
         var originals = currentValues()
-        if let saved = readSnapshot(), let values = saved["values"] as? [String: Any] {
+        if isHidden {
+            guard let saved = readSnapshot(), let values = saved["values"] as? [String: Any] else {
+                throw CocoaError(.fileReadCorruptFile, userInfo: [NSURLErrorKey: snapshotFile])
+            }
             // Settings an older version did not touch are still the user's own.
             for key in Self.keys(in: saved) { originals[key] = values[key] }
         }
