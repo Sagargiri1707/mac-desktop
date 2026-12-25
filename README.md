@@ -6,8 +6,17 @@ When an app crosses your memory threshold, its icon fills like a glass of water.
 
 [Install locally](#install-locally) · [First launch](#first-launch) · [Make it yours](#make-it-yours) · [Restore Apple’s Dock](#restore-apples-dock) · [Update or uninstall](#update-or-uninstall)
 
-> [!IMPORTANT]
-> Tide is a private, source-only macOS app. There’s no published installer or App Store release. Each person needs access to this repository and builds Tide on their own Mac.
+## Install with Homebrew
+
+This custom tap builds Tide from source on Apple silicon with macOS 26 or later and Xcode 26 or later.
+
+```sh
+brew tap sagargiri1707/tide https://github.com/Sagargiri1707/mac-desktop.git
+brew install sagargiri1707/tide/tide-dock
+tide-dock
+```
+
+Keep Apple’s Dock enabled while testing this preview. Recovery after a forced quit still needs verification. Before upgrading or uninstalling, turn off Dock replacement and quit Tide from the wave menu. Use `brew uninstall tide-dock` to remove a Homebrew installation.
 
 ## Install locally
 
@@ -26,7 +35,7 @@ If the developer tools are missing, run `xcode-select --install` and finish the 
 
 ### 2. Get the source
 
-Sign in to GitHub with an account that can open this repository. Choose **Code → Download ZIP**, double-click the ZIP in Downloads, then open the extracted folder in Terminal.
+Choose **Code → Download ZIP**, double-click the ZIP in Downloads, then open the extracted folder in Terminal.
 
 ```sh
 cd ~/Downloads/mac-desktop-main
