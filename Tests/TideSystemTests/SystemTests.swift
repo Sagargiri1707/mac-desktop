@@ -82,6 +82,19 @@ private final class FakeApp: QuittableApp {
     #expect(!reopened)
 }
 
+@MainActor
+@Test func cancelledRestartDoesNotQuitOrReopenTheApp() async {
+    let app = FakeApp()
+    var reopened = false
+    let task = Task { @MainActor in
+        await AppControl.restart(app) { reopened = true }
+    }
+    task.cancel()
+    #expect(await !task.value)
+    #expect(!app.isTerminated)
+    #expect(!reopened)
+}
+
 @Test(arguments: [UTType.png, .jpeg, .heic, .icns]) func storesEverySupportedImage(type: UTType) throws {
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

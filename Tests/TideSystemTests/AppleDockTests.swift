@@ -29,6 +29,16 @@ private func value(_ key: String, _ domain: String) -> Double? {
     return (CFPreferencesCopyAppValue(key as CFString, domain as CFString) as? NSNumber)?.doubleValue
 }
 
+@Test func damagedSnapshotIsNeverOverwritten() throws {
+    try withSettings { settings, domain in
+        try settings.hide(owner: 1)
+        let damaged = Data("incomplete".utf8)
+        try damaged.write(to: settings.snapshotFile)
+        #expect(throws: CocoaError.self) { try settings.hide(owner: 2) }
+        #expect(try Data(contentsOf: settings.snapshotFile) == damaged)
+    }
+}
+
 @Test func unsetSettingsAreRemovedAgain() throws {
     try withSettings { settings, domain in
         try settings.hide(owner: 1)
